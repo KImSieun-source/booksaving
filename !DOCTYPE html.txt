@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하루 한 장 | 나의 감성 독서 노트</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-color: #FDFBF7;
+            --container-bg: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --primary-color: #7A5C43;
+            --primary-hover: #5D432F;
+            --accent-color: #C4A484;
+            --text-main: #3E362E;
+            --text-muted: #8A7E72;
+            --error-color: #D34E4E;
+            --border-color: #E8E2D9;
+            --shadow-sm: 0 2px 8px rgba(122, 92, 67, 0.04);
+            --shadow-md: 0 8px 24px rgba(122, 92, 67, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --font-serif: 'Gowun Batang', "Nanum Myeongjo", "NanumMyeongjo", serif;
+            --font-sans: 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(var(--border-color) 0.5px, transparent 0.5px), 
+                radial-gradient(var(--border-color) 0.5px, var(--bg-color) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--container-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 40px;
+            width: 24px;
+            height: 60px;
+            background-color: var(--primary-color);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 1.5px dashed var(--accent-color);
+            padding-bottom: 2rem;
+        }
+
+        header h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        header h1 svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary-color);
+        }
+
+        header p {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .form-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .form-section h2 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 0.75rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label span.required {
+            color: var(--error-color);
+            margin-left: 0.2rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(122, 92, 67, 0.15);
+            background-color: #FFFFFF;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+            font-family: var(--font-serif);
+            line-height: 1.6;
+        }
+
+        .form-group.invalid .form-control {
+            border-color: var(--error-color);
+            background-color: rgba(211, 78, 78, 0.02);
+        }
+
+        .form-group.invalid .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(211, 78, 78, 0.15);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.35rem;
+            display: none;
+            align-items: center;
+            gap: 0.25rem;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .form-group.invalid .error-message {
+            display: flex;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.85rem;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 500;
+            color: #FFFFFF;
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 6px rgba(122, 92, 67, 0.15);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(122, 92, 67, 0.25);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .list-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .list-header h2 {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+
+        .log-count {
+            background-color: var(--accent-color);
+            color: #FFFFFF;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .log-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            transition: var(--transition);
+            animation: fadeIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+
+        .log-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+        }
+
+        .log-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .log-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .book-title {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .book-author {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .book-author span::before {
+            content: '저자 ';
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .book-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background-color: var(--bg-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            margin-top: 0.5rem;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-delete:hover {
+            color: var(--error-color);
+            background-color: rgba(211, 78, 78, 0.05);
+        }
+
+        .book-review {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: #4A4035;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: var(--card-bg);
+            border: 1px dashed var(--accent-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            fill: var(--accent-color);
+            opacity: 0.7;
+        }
+
+        .empty-state p {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-out {
+            opacity: 0 !important;
+            transform: scale(0.95) translateY(10px) !important;
+            transition: var(--transition);
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-section {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+
+            .container {
+                padding: 1.5rem 1rem;
+                border-radius: 12px;
+            }
+
+            header {
+                margin-bottom: 2rem;
+                padding-bottom: 1.5rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .container::before {
+                right: 20px;
+                width: 18px;
+                height: 45px;
+            }
+
+            .log-card {
+                padding: 1.25rem;
+            }
+
+            .book-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>
+            <svg viewBox="0 0 24 24">
+                <path d="M19,2H6A3,3 0 0,0 3,5V19A3,3 0 0,0 6,22H19A3,3 0 0,0 22,19V3A3,3 0 0,0 19,2M19,20H6A1,1 0 0,1 5,19V18H19V20M19,16H5V5A1,1 0 0,1 6,4H19V16Z" />
+            </svg>
+            하루 한 장
+        </h1>
+        <p>기억하고 싶은 문장과 오늘의 생각들을 온전히 머무르게 합니다.</p>
+    </header>
+
+    <main class="main-content">
+        <section class="form-section">
+            <h2>기록하기</h2>
+            <form id="bookForm" novalidate>
+                <div class="form-group" id="titleGroup">
+                    <label for="bookTitle">책 제목<span class="required">*</span></label>
+                    <input type="text" id="bookTitle" class="form-control" placeholder="읽으신 책 제목을 입력해 주세요." autocomplete="off">
+                    <div class="error-message" id="titleError">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        책 제목을 반드시 입력하셔야 합니다.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookAuthor">저자</label>
+                    <input type="text" id="bookAuthor" class="form-control" placeholder="저자 이름을 입력해 주세요." autocomplete="off">
+                </div>
+
+                <div class="form-group" id="dateGroup">
+                    <label for="readDate">읽은 날짜<span class="required">*</span></label>
+                    <input type="date" id="readDate" class="form-control">
+                    <div class="error-message" id="dateError">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        읽은 날짜를 반드시 입력하셔야 합니다.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookReview">감상평</label>
+                    <textarea id="bookReview" class="form-control" placeholder="마음에 남았던 구절이나 감상평을 기록해 보세요."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
+                    </svg>
+                    독서 노트 저장하기
+                </button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <div class="list-header">
+                <h2>나의 서재</h2>
+                <span class="log-count" id="logCount">0권의 기록</span>
+            </div>
+
+            <div class="log-list" id="logList">
+                <div class="empty-state" id="emptyState">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,2H6A3,3 0 0,0 3,5V19A3,3 0 0,0 6,22H19A3,3 0 0,0 22,19V3A3,3 0 0,0 19,2M19,20H6A1,1 0 0,1 5,19V18H19V20M19,16H5V5A1,1 0 0,1 6,4H19V16Z" />
+                    </svg>
+                    <p>서재가 비어 있습니다.<br>읽은 책들을 하나씩 채워보세요.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    let bookLogs = [];
+
+    const bookForm = document.getElementById('bookForm');
+    const bookTitle = document.getElementById('bookTitle');
+    const bookAuthor = document.getElementById('bookAuthor');
+    const readDate = document.getElementById('readDate');
+    const bookReview = document.getElementById('bookReview');
+
+    const titleGroup = document.getElementById('titleGroup');
+    const dateGroup = document.getElementById('dateGroup');
+    const logList = document.getElementById('logList');
+    const logCount = document.getElementById('logCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function init() {
+        const storedLogs = localStorage.getItem('bookLogs');
+        if (storedLogs) {
+            bookLogs = JSON.parse(storedLogs);
+        }
+        
+        const today = new Date().toISOString().substring(0, 10);
+        readDate.value = today;
+
+        renderLogs();
+        setupInputListeners();
+    }
+
+    function setupInputListeners() {
+        bookTitle.addEventListener('input', () => {
+            if (bookTitle.value.trim() !== '') {
+                titleGroup.classList.remove('invalid');
+            }
+        });
+
+        readDate.addEventListener('input', () => {
+            if (readDate.value.trim() !== '') {
+                dateGroup.classList.remove('invalid');
+            }
+        });
+    }
+
+    function saveLogs() {
+        localStorage.setItem('bookLogs', JSON.stringify(bookLogs));
+    }
+
+    function renderLogs() {
+        const cards = logList.querySelectorAll('.log-card');
+        cards.forEach(card => card.remove());
+
+        logCount.textContent = `${bookLogs.length}권의 기록`;
+
+        if (bookLogs.length === 0) {
+            emptyState.style.display = 'flex';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        bookLogs.forEach(log => {
+            const cardEl = createCardElement(log);
+            logList.appendChild(cardEl);
+        });
+    }
+
+    function createCardElement(log) {
+        const card = document.createElement('article');
+        card.className = 'log-card';
+        card.setAttribute('data-id', log.id);
+
+        let reviewHTML = '';
+        if (log.review && log.review.trim() !== '') {
+            const escapedReview = escapeHtml(log.review);
+            reviewHTML = `<div class="book-review">${escapedReview}</div>`;
+        }
+
+        const escapedTitle = escapeHtml(log.title);
+        const escapedAuthor = log.author ? escapeHtml(log.author) : '알 수 없음';
+        const escapedDate = escapeHtml(log.date);
+
+        card.innerHTML = `
+            <div class="log-card-header">
+                <div>
+                    <h3 class="book-title">${escapedTitle}</h3>
+                    <div class="book-author"><span>${escapedAuthor}</span></div>
+                    <div class="book-date">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/>
+                        </svg>
+                        ${escapedDate}
+                    </div>
+                </div>
+                <button class="btn-delete" title="기록 삭제" aria-label="삭제">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                    </svg>
+                </button>
+            </div>
+            ${reviewHTML}
+        `;
+
+        const btnDelete = card.querySelector('.btn-delete');
+        btnDelete.addEventListener('click', () => {
+            deleteLog(log.id, card);
+        });
+
+        return card;
+    }
+
+    function escapeHtml(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+    bookForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const titleValue = bookTitle.value.trim();
+        const authorValue = bookAuthor.value.trim();
+        const dateValue = readDate.value.trim();
+        const reviewValue = bookReview.value;
+
+        let isValid = true;
+
+        if (titleValue === '') {
+            titleGroup.classList.add('invalid');
+            isValid = false;
+        } else {
+            titleGroup.classList.remove('invalid');
+        }
+
+        if (dateValue === '') {
+            dateGroup.classList.add('invalid');
+            isValid = false;
+        } else {
+            dateGroup.classList.remove('invalid');
+        }
+
+        if (!isValid) {
+            if (titleValue === '') {
+                bookTitle.focus();
+            } else if (dateValue === '') {
+                readDate.focus();
+            }
+            return;
+        }
+
+        const newLog = {
+            id: Date.now(),
+            title: titleValue,
+            author: authorValue,
+            date: dateValue,
+            review: reviewValue
+        };
+
+        bookLogs.unshift(newLog);
+        saveLogs();
+        renderLogs();
+
+        bookTitle.value = '';
+        bookAuthor.value = '';
+        bookReview.value = '';
+        
+        const today = new Date().toISOString().substring(0, 10);
+        readDate.value = today;
+
+        bookForm.reset();
+        readDate.value = today;
+        
+        const firstCard = logList.querySelector('.log-card');
+        if (firstCard) {
+            firstCard.style.animation = 'fadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        }
+    });
+
+    function deleteLog(id, cardElement) {
+        if (!confirm('정말 이 독서 기록을 삭제하시겠습니까?')) {
+            return;
+        }
+
+        cardElement.classList.add('fade-out');
+
+        setTimeout(() => {
+            bookLogs = bookLogs.filter(log => log.id !== id);
+            saveLogs();
+            renderLogs();
+        }, 300);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
